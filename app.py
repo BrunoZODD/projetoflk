@@ -39,7 +39,7 @@ def listar_alunos():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
 
-@app.route("/aluno/")
+@app.route("/curso/")
 def listar_cursos(): 
     cursos = curso_service.listar()
     return render_template("curso/listar.html", cursos=cursos)
