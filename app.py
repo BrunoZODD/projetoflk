@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect
 import aluno_service
 import curso_service
 import professor_service
+import disciplina_service
 
 app = Flask(__name__)
 
@@ -80,25 +81,47 @@ def salvar_curso():
 
 @app.route("/professor/")
 def listar_professor():
-    professor = professor_service.listar()
-    return render_template("professor/listar.html", professor=professor)
+    professores = professor_service.listar()
+    return render_template("professor/listar.html", professores=professores)
 
 @app.route("/professor/novo")
 def novo_professor():
     return render_template("professor/form.html", professor=None)
 
-@app.route("/aluno/salvar", methods=["POST"])
-def salvar_aluno():
+@app.route("/professor/salvar", methods=["POST"])
+def salvar_professor():
     id_professor = request.form["id"]
     nome = request.form["nome"]
     email = request.form["email"]
     titulacao = request.form["titulacao"]
 
     if id_professor == "":
-        aluno_service.cadastrar(nome, email, titulacao)
+        professor_service.cadastrar(nome, email, titulacao)
 
 
     return redirect("/professor/")
+
+@app.route("/disciplina/")
+def listar_disciplina():
+    disciplinas = disciplina_service.listar()
+    return render_template("disciplina/listar.html", disciplinas=disciplinas)
+
+@app.route("/disciplina/novo")
+def novo_disciplina():
+    return render_template("disciplina/form.html", disciplina=None)
+
+@app.route("/disciplina/salvar", methods=["POST"])
+def salvar_disciplina():
+    id_disciplina = request.form["id"]
+    nome = request.form["nome"]
+    carga_horaria = request.form["carga_horaria"]
+    semestre = request.form["semestre"]
+
+    if id_disciplina == "":
+        disciplina_service.cadastrar(nome, carga_horaria, semestre)
+
+
+    return redirect("/disciplina/")
 
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
