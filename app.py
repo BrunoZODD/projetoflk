@@ -1,9 +1,9 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect
 import aluno_service
 import curso_service
+import professor_service
 
 app = Flask(__name__)
-
 
 @app.route("/")
 def index():
@@ -39,10 +39,66 @@ def listar_alunos():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
 
+@app.route("/aluno/novo")
+def novo_aluno():
+    return render_template("aluno/form.html", aluno=None)
+
+@app.route("/aluno/salvar", methods=["POST"])
+def salvar_aluno():
+    id_aluno = request.form["id"]
+    nome = request.form["nome"]
+    telefone = request.form["telefone"]
+    cidade = request.form["cidade"]
+
+
+    if id_aluno == "":
+        aluno_service.cadastrar(nome, telefone, cidade)
+
+
+    return redirect("/aluno/")
+
+
 @app.route("/curso/")
 def listar_cursos(): 
     cursos = curso_service.listar()
     return render_template("curso/listar.html", cursos=cursos)
+
+@app.route("/curso/novo")
+def novo_curso():
+    return render_template("curso/form.html", curso=None)
+
+@app.route("/curso/salvar", methods=["POST"])
+def salvar_curso():
+    id_curso = request.form["id"]
+    nome = request.form["nome"]
+    area = request.form["area"]
+
+    if id_curso == "":
+        curso_service.cadastrar(nome, area)
+
+    return redirect("/curso/")
+
+@app.route("/professor/")
+def listar_professor():
+    professor = professor_service.listar()
+    return render_template("professor/listar.html", professor=professor)
+
+@app.route("/professor/novo")
+def novo_professor():
+    return render_template("professor/form.html", professor=None)
+
+@app.route("/aluno/salvar", methods=["POST"])
+def salvar_aluno():
+    id_professor = request.form["id"]
+    nome = request.form["nome"]
+    email = request.form["email"]
+    titulacao = request.form["titulacao"]
+
+    if id_professor == "":
+        aluno_service.cadastrar(nome, email, titulacao)
+
+
+    return redirect("/professor/")
 
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
